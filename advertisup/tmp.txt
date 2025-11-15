@@ -1,0 +1,132 @@
+export const navigationLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Work' },
+  { href: '#clients', label: 'Clients' },
+  // { href: '#contact', label: 'Contact' },
+]
+
+export const heroMetrics = [
+  { value: '50+ Clients', label: 'Across multiple industries' },
+  { value: '120+ Projects', label: 'Delivered successfully' },
+  { value: '10+ Years', label: 'Of creative expertise' },
+]
+
+export const studioHighlights = [
+  {
+    title: 'Turning ideas into Masterpieces',
+    subtitle:
+      'We partner with ambitious teams to craft campaigns, experiences, and brand systems that people remember.',
+    description:
+      'From insight to execution, our cross-disciplinary crew brings strategy, storytelling, and craft under one roof.',
+  },
+]
+
+export const trustedBrands = [
+  { name: 'CIB', logo: '/logos/cib.svg' },
+  { name: 'inDrive', logo: '/logos/indrive.svg' },
+  { name: 'Almosafer', logo: '/logos/mosafer.svg' },
+  { name: 'Funday', logo: '/logos/funday.svg' },
+  { name: 'Tanmia', logo: '/logos/tanmia.svg' },
+  { name: 'Mentos', logo: '/logos/mentos.svg' },
+  { name: 'Gold\'s Gym', logo: '/logos/golds.svg' },
+  { name: 'MAGRABi', logo: '/logos/magribi.svg' },
+  { name: 'Global Study UK', logo: '/logos/globalstudy.svg' },
+  { name: 'Credit Agricole', logo: '/logos/creaditagri.svg' },
+  { name: 'Seoudi Supermarket', logo: '/logos/soudi.svg' },
+  { name: 'Basata', logo: '/logos/basata.svg' },
+]
+
+export const serviceFilters = [
+  { id: 'all', label: 'All' },
+  { id: 'btl', label: 'BTL' },
+  { id: 'atl', label: 'ATL' },
+  { id: 'design', label: 'Designing' },
+  { id: 'media', label: 'Media Production' },
+  { id: 'digital', label: 'Digital Marketing' },
+]
+
+export const services = [
+  {
+    title: 'Events',
+    description:
+      'Immersive launches, pop-ups, and large-scale experiences engineered to create lasting impressions.',
+    image: '/slider/SLIDER-1.svg',
+    badge: 'Experiential',
+    categories: ['btl', 'atl'],
+  },
+  {
+    title: 'Activations',
+    description:
+      'Interactive on-ground engagements, roadshows, and cultural collaborations that move audiences to action.',
+    image: '/slider/SLIDER-2.svg',
+    badge: 'Engagement',
+    categories: ['btl', 'digital'],
+  },
+  {
+    title: 'Printings',
+    description:
+      'Large-format prints, environmental graphics, and campaign collateral with meticulous production oversight.',
+    image: '/slider/SLIDER-3.svg',
+    badge: 'Production',
+    categories: ['design', 'media'],
+  },
+  {
+    title: 'Media Production',
+    description:
+      'End-to-end photo and video production crafted to bring campaign narratives to life with cinematic polish.',
+    image: '/slider/SLIDER-1.svg',
+    badge: 'Studio',
+    categories: ['media', 'atl'],
+  },
+  {
+    title: 'Digital Campaigns',
+    description:
+      'Performance-focused social and paid media campaigns engineered to connect with audiences in the moments that matter.',
+    image: '/slider/SLIDER-2.svg',
+    badge: 'Performance',
+    categories: ['digital'],
+  },
+]
+
+export const footerLinks = [
+  { label: 'Privacy', href: '#' },
+  { label: 'Terms', href: '#' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
+  { label: 'Behance', href: 'https://www.behance.net' },
+]
+
+export const socialProfiles = [
+  { label: 'Facebook', href: 'https://www.facebook.com/advertisup', icon: '/social/facebook.svg' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/advertisup', icon: '/social/linkedin.svg' },
+  { label: 'Behance', href: 'https://www.behance.net', icon: '/social/behance.svg' },
+  { label: 'X', href: 'https://twitter.com', icon: '/social/x.svg' },
+] as const
+
+export const contactDetails = [
+  {
+    heading: 'Phone',
+    icon: 'phone',
+    content: [
+      { label: '012102879893', href: 'tel:+201210287989' },
+      { label: '01220755492', href: 'tel:+201220755492' },
+    ],
+  },
+  {
+    heading: 'Email',
+    icon: 'mail',
+    content: [{ label: 'info@advertisup.com', href: 'mailto:info@advertisup.com' }],
+  },
+  {
+    heading: 'Head Office',
+    icon: 'map',
+    content: [{ label: '17 Elmadina Elmonawara, Elnozha, Cairo' }],
+  },
+  {
+    heading: 'Regional Office',
+    icon: 'map',
+    content: [{ label: 'السعودية، منطقة الشرقية، جدة' }],
+  },
+] as const
+
