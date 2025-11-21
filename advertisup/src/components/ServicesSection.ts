@@ -33,7 +33,7 @@ export function renderServicesSectionFromAPI(services: any[]) {
             <div class="rounded-3xl bg-white/5 p-8 backdrop-blur-sm text-center hover:bg-white/10 transition-all duration-300 hover:scale-105 h-full">
               <div class="mb-8">
                 <img
-                  src="${service.image || '/placeholder.svg'}"
+                  src="${service.image_url || '/placeholder.svg'}"
                   alt="${service.title || 'Service image'}"
                   class="h-72 w-72 mx-auto rounded-3xl object-cover shadow-2xl"
                   loading="lazy"

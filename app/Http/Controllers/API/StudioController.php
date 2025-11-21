@@ -16,7 +16,7 @@ class StudioController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'nullable|string|max:255',
             'body' => 'nullable|string',
             'imageWide' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:4096',
@@ -25,15 +25,16 @@ class StudioController extends Controller
             'cta_text' => 'nullable|string',
         ]);
 
+        $studio = Studio::create($request->only(['title', 'body', 'cta_link', 'cta_text']));
+
         if ($request->hasFile('imageWide')) {
-            $data['imageWide'] = $request->file('imageWide')->store('studio', 'public');
+            $studio->addMedia($request->file('imageWide'))->toMediaCollection('imageWide');
         }
         if ($request->hasFile('imageTall')) {
-            $data['imageTall'] = $request->file('imageTall')->store('studio', 'public');
+            $studio->addMedia($request->file('imageTall'))->toMediaCollection('imageTall');
         }
 
-        $studio = Studio::create($data);
-        return response()->json($studio, 201);
+        return response()->json($studio->load('media'), 201);
     }
 
     public function show(Studio $studio)
@@ -43,7 +44,7 @@ class StudioController extends Controller
 
     public function update(Request $request, Studio $studio)
     {
-        $validated = $request->validate([
+        $request->validate([
             'title' => 'nullable|string|max:255',
             'body' => 'nullable|string',
             'imageWide' => 'nullable',
@@ -64,25 +65,17 @@ class StudioController extends Controller
             ]);
         }
 
-        $data = $validated;
+        $studio->update($request->only(['title', 'body', 'cta_link', 'cta_text']));
 
         if ($request->hasFile('imageWide')) {
-            if ($studio->imageWide) {
-                Storage::disk('public')->delete($studio->imageWide);
-            }
-            $data['imageWide'] = $request->file('imageWide')->store('studio', 'public');
+            $studio->addMedia($request->file('imageWide'))->toMediaCollection('imageWide');
         }
         if ($request->hasFile('imageTall')) {
-            if ($studio->imageTall) {
-                Storage::disk('public')->delete($studio->imageTall);
-            }
-            $data['imageTall'] = $request->file('imageTall')->store('studio', 'public');
+            $studio->addMedia($request->file('imageTall'))->toMediaCollection('imageTall');
         }
 
-        $studio->update($data);
-
         if (request()->expectsJson()) {
-            return response()->json($studio);
+            return response()->json($studio->load('media'));
         } else {
             return redirect()->back()->with('success', 'تم تحديث قسم الاستوديو بنجاح!');
         }

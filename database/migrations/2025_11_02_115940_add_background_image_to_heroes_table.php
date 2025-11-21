@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('heroes', function (Blueprint $table) {
-            $table->string('background_image')->nullable()->after('button_link');
+$table->string('background_image')->nullable();
         });
     }
 

@@ -16,37 +16,37 @@ class TrustedController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'logos' => 'nullable|array',
             'logos.*' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
+        $trusted = Trusted::create($request->only(['title', 'description']));
+
         $logos = [];
         if ($request->hasFile('logos')) {
             foreach ($request->file('logos') as $logo) {
-                $logos[] = $logo->store('trusted_logos', 'public');
+                $trusted->addMedia($logo)->toMediaCollection('logos');
             }
         }
-        $data['logos'] = json_encode($logos);
 
-        $trusted = Trusted::create($data);
-        return response()->json($trusted, 201);
+        return response()->json($trusted->load('media'), 201);
     }
 
     public function update(Request $request, Trusted $trusted)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'logos_order' => 'nullable|array',
         ]);
 
-        $trusted->update($data);
+        $trusted->update($request->only(['title', 'description', 'logos_order']));
 
         if (request()->expectsJson()) {
-            return response()->json($trusted);
+            return response()->json($trusted->load('media'));
         } else {
             return redirect()->back()->with('success', 'تم تحديث قسم الشركات الموثوقة بنجاح!');
         }

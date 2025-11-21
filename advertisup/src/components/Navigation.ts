@@ -33,6 +33,7 @@ export function renderNavigation() {
             </div>
           </div>
 
+
           <!-- Mobile menu button -->
           <div class="md:hidden">
             <button id="mobile-menu-button" class="text-[var(--text-primary)] hover:text-[var(--accent-primary)] p-2">
@@ -61,6 +62,7 @@ export function renderNavigation() {
             <a href="#contact" class="nav-link text-[var(--text-primary)] hover:text-[var(--accent-primary)] px-3 py-2 text-sm font-medium transition-colors duration-200">
               Contact
             </a>
+
           </div>
         </div>
       </div>

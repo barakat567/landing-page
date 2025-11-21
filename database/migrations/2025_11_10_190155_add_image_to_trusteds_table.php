@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::table('trusteds', function (Blueprint $table) {
             if (!Schema::hasColumn('trusteds', 'image')) {
-                $table->string('image')->nullable()->after('name');
+              $table->string('image')->nullable();
+
             }
         });
     }

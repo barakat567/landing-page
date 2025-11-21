@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\Api\{
     AdminController,
     HeroController,
@@ -16,19 +17,27 @@ use App\Http\Controllers\ContactSubmissionController;
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/services', [LandingController::class, 'services'])->name('services');
 Route::get('/vue', function () {
     return file_get_contents(public_path('index.html'));
 })->name('vue.landing');
 Route::post('/contact', [LandingController::class, 'contact'])->name('contact.submit')->withoutMiddleware(['csrf']);
 
+// CSRF Token Refresh
+Route::get('/csrf-token', function () {
+    return response()->json(['token' => csrf_token()]);
+})->name('csrf.token');
+
 // Auth routes
 require __DIR__ . '/auth.php';
+
 
 // Admin Dashboard
 Route::prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
 
     // Hero
+    Route::get('/hero/{hero}/edit', [HeroController::class, 'edit'])->name('admin.hero.edit');
     Route::put('/hero/{hero}', [HeroController::class, 'update'])->name('admin.hero.update');
 
     // Studio

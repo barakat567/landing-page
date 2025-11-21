@@ -93,7 +93,7 @@
                                 </svg>
                             </div>
                             <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-300">الخدمات</p>
+                                <p class="text-sm font-medium text-gray-300">{{ __('admin.services') }}</p>
                                 <p class="text-2xl font-bold text-white">{{ $services->count() }}</p>
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 </svg>
                             </div>
                             <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-300">الاستوديو</p>
+                                <p class="text-sm font-medium text-gray-300">{{ __('admin.studio') }}</p>
                                 <p class="text-2xl font-bold text-white">{{ $studio ? 1 : 0 }}</p>
                             </div>
                         </div>
@@ -119,7 +119,7 @@
                                 </svg>
                             </div>
                             <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-300">التواصل</p>
+                                <p class="text-sm font-medium text-gray-300">{{ __('admin.contact') }}</p>
                                 <p class="text-2xl font-bold text-white">{{ $contact ? 1 : 0 }}</p>
                             </div>
                         </div>
@@ -132,7 +132,7 @@
                                 </svg>
                             </div>
                             <div class="ml-4">
-                                <p class="text-sm font-medium text-gray-300">رسائل التواصل</p>
+                                <p class="text-sm font-medium text-gray-300">{{ __('admin.contact_messages') }}</p>
                                 <p class="text-2xl font-bold text-white">{{ App\Models\ContactSubmission::count() }}</p>
                             </div>
                         </div>
@@ -141,32 +141,32 @@
 
                 <!-- Quick Actions -->
                 <div class="bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
-                    <h3 class="text-xl font-bold text-white mb-4">الإجراءات السريعة</h3>
+                    <h3 class="text-xl font-bold text-white mb-4">{{ __('admin.quick_actions') }}</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <a href="{{ route('admin.services.index') }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg transition duration-200 flex items-center justify-center">
                             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                             </svg>
-                            إدارة الخدمات
+                            {{ __('admin.manage_services') }}
                         </a>
                         <a href="{{ route('admin.contact-submissions.index') }}" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-3 rounded-lg transition duration-200 flex items-center justify-center">
                             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                             </svg>
-                            عرض الرسائل
+                            {{ __('admin.view_messages') }}
                         </a>
                         <a href="{{ route('admin.clients.index') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg transition duration-200 flex items-center justify-center">
                             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                             </svg>
-                            إدارة العملاء
+                            {{ __('admin.manage_clients') }}
                         </a>
                     </div>
                 </div>
 
                 <!-- Recent Activity -->
                 <div class="bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
-                    <h3 class="text-xl font-bold text-white mb-4">النشاط الأخير</h3>
+                    <h3 class="text-xl font-bold text-white mb-4">{{ __('admin.recent_activity') }}</h3>
                     <div class="space-y-4">
                         @php
                             $recentSubmissions = App\Models\ContactSubmission::latest()->take(3)->get();
@@ -187,14 +187,14 @@
                             </div>
                             @endforeach
                         @else
-                            <p class="text-gray-400 text-center py-4">لا يوجد نشاط حديث</p>
+                            <p class="text-gray-400 text-center py-4">{{ __('admin.no_recent_activity') }}</p>
                         @endif
                     </div>
                 </div>
 
                 <!-- Clients Section -->
                 <div class="bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
-                    <h3 class="text-xl font-bold text-white mb-4">العملاء</h3>
+                    <h3 class="text-xl font-bold text-white mb-4">{{ __('admin.clients') }}</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($clients as $client)
                         <div class="bg-gray-700 rounded-lg p-4 border border-gray-600">
@@ -203,13 +203,13 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="space-y-3">
-                                    <input type="text" name="name" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-1 focus:ring-red-500 focus:border-transparent" value="{{ $client->name }}" placeholder="اسم العميل">
-                                    <input type="url" name="website" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-1 focus:ring-red-500 focus:border-transparent" value="{{ $client->website }}" placeholder="رابط الموقع">
+                                    <input type="text" name="name" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-1 focus:ring-red-500 focus:border-transparent" value="{{ $client->name }}" placeholder="{{ __('admin.client_name') }}">
+                                    <input type="url" name="website" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-1 focus:ring-red-500 focus:border-transparent" value="{{ $client->website }}" placeholder="{{ __('admin.website_link') }}">
                                     <input type="file" name="logo" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-1 focus:ring-red-500 focus:border-transparent">
                                     @if($client->logo)
                                     <img src="{{ asset('storage/' . $client->logo) }}" alt="Logo" class="w-16 h-16 object-contain mx-auto border border-gray-200 rounded mt-2">
                                     @endif
-                                    <button type="submit" class="w-full bg-gradient-to-r from-red-500 to-pink-600 text-white py-2 px-3 rounded text-sm hover:from-red-600 hover:to-pink-700 transition duration-200">حفظ</button>
+                                    <button type="submit" class="w-full bg-gradient-to-r from-red-500 to-pink-600 text-white py-2 px-3 rounded text-sm hover:from-red-600 hover:to-pink-700 transition duration-200">{{ __('admin.save') }}</button>
                                 </div>
                             </form>
                         </div>
@@ -224,10 +224,10 @@
                             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                             </svg>
-                            رسائل التواصل
+                            {{ __('admin.contact_submissions') }}
                         </div>
                         <a href="{{ route('admin.contact-submissions.index') }}" class="bg-orange-600 text-white px-3 py-1 rounded text-sm hover:bg-orange-700 transition duration-200">
-                            عرض الكل
+                            {{ __('admin.view_all') }}
                         </a>
                     </h3>
                     @php
@@ -260,7 +260,7 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="text-gray-400 text-center py-8">لا توجد رسائل تواصل بعد</p>
+                        <p class="text-gray-400 text-center py-8">{{ __('admin.no_messages') }}</p>
                     @endif
                 </div>
             </div>
@@ -275,7 +275,7 @@
                                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                                 </svg>
-                                قسم الهيرو
+                                {{ __('admin.hero_section') }}
                             </h3>
                         </div>
                         <div class="p-6">
@@ -293,73 +293,81 @@
                                 @method('PUT')
                                 <div class="space-y-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">العنوان مع الألوان</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.title_with_colors') }}</label>
                                         <div id="title-words-container" class="space-y-2">
+                                            @php
+                                                $words = explode(' ', strip_tags($hero->titleHtml ?? ''));
+                                                $colors = [];
+                                                if ($hero->titleHtml) {
+                                                    preg_match_all('/color:\s*([^;"]+)/', $hero->titleHtml, $matches);
+                                                    $colors = $matches[1] ?? [];
+                                                }
+                                            @endphp
                                             @foreach($words as $index => $word)
                                             <div class="flex items-center space-x-2 word-item">
-                                                <input type="text" name="title_words[]" value="{{ $word }}" class="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="كلمة">
-                                                <input type="color" name="title_colors[]" value="{{ $colors[$index] ?? '#FFFFFF' }}" class="w-12 h-10 border border-gray-600 rounded cursor-pointer">
+                                                <input type="text" name="title_words[]" value="{{ old('title_words.' . $index, $word) }}" class="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="{{ __('admin.word') }}">
+                                                <input type="color" name="title_colors[]" value="{{ old('title_colors.' . $index, $colors[$index] ?? '#FFFFFF') }}" class="w-12 h-10 border border-gray-600 rounded cursor-pointer">
                                                 <button type="button" class="remove-word bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600" {{ count($words) <= 1 ? 'disabled' : '' }}>×</button>
                                             </div>
                                             @endforeach
                                         </div>
-                                        <button type="button" id="add-word" class="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">إضافة كلمة</button>
+                                        <button type="button" id="add-word" class="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">{{ __('admin.add_word') }}</button>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">الوصف</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.description') }}</label>
                                         <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">{{ $hero->description }}</textarea>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">الشارة</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.badge') }}</label>
                                         <input type="text" name="badge" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->badge }}">
                                     </div>
-                                    
+
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">تسمية التمرير</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.scroll_label') }}</label>
                                         <input type="text" name="scrollLabel" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->scrollLabel }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">صورة الخلفية</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.background_image') }}</label>
                                         <input type="file" name="background_image" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">فيديو الخلفية</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.video_background') }}</label>
                                         <input type="file" name="video_file" accept="video/*" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent mb-2">
-                                        <input type="text" name="video_url" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="أو أدخل رابط الفيديو (https://...)">
+                                        <input type="text" name="video_url" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="{{ __('admin.or_enter_video_link') }}">
                                         @if($hero->video)
                                             @if(str_starts_with($hero->video, 'http'))
-                                                <p class="text-sm text-gray-400 mt-1">الرابط الحالي: {{ $hero->video }}</p>
+                                                <p class="text-sm text-gray-400 mt-1">{{ __('admin.current_link') }}: {{ $hero->video }}</p>
                                             @else
-                                                <p class="text-sm text-gray-400 mt-1">الملف الحالي: {{ basename($hero->video) }}</p>
+                                                <p class="text-sm text-gray-400 mt-1">{{ __('admin.current_file') }}: {{ basename($hero->video) }}</p>
                                             @endif
                                         @endif
                                     </div>
 
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">نص الزر</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_text') }}</label>
                                         <input type="text" name="cta_text" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->cta_text }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">رابط الزر</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_link') }}</label>
                                         <input type="text" name="cta_link" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->cta_link }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">العملة 1</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.currency_1') }}</label>
                                         <input type="text" name="currency1" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->currency1 }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">العملة 2</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.currency_2') }}</label>
                                         <input type="text" name="currency2" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->currency2 }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">العملة 3</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.currency_3') }}</label>
                                         <input type="text" name="currency3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->currency3 }}">
                                     </div>
-                                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-2 px-4 rounded-lg hover:from-indigo-600 hover:to-purple-700 transition duration-200">حفظ التعديلات</button>
+                                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-2 px-4 rounded-lg hover:from-indigo-600 hover:to-purple-700 transition duration-200">{{ __('admin.save_changes') }}</button>
                                 </div>
                             </form>
                             @else
-                            <p class="text-gray-400 text-center py-8">لم يتم إنشاء بيانات الهيرو بعد</p>
+                            <p class="text-gray-400 text-center py-8">{{ __('admin.hero_data_not_created') }}</p>
                             @endif
                         </div>
                     </div>
@@ -371,7 +379,7 @@
                                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                                 </svg>
-                                قسم الاستوديو
+                                {{ __('admin.studio_section') }}
                             </h3>
                         </div>
                         <div class="p-6">
@@ -381,34 +389,34 @@
                                 @method('PUT')
                                 <div class="space-y-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">العنوان</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.title') }}</label>
                                         <input type="text" name="title" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->title }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">المحتوى</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.content') }}</label>
                                         <textarea name="body" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">{{ $studio->body }}</textarea>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">الصورة العريضة</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.wide_image') }}</label>
                                         <input type="file" name="imageWide" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">الصورة الطويلة</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.tall_image') }}</label>
                                         <input type="file" name="imageTall" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">رابط الزر</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.button_link') }}</label>
                                         <input type="text" name="cta_link" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->cta_link }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">نص الزر</label>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.button_text') }}</label>
                                         <input type="text" name="cta_text" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->cta_text }}">
                                     </div>
-                                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-teal-600 text-white py-2 px-4 rounded-lg hover:from-green-600 hover:to-teal-700 transition duration-200">حفظ التعديلات</button>
+                                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-teal-600 text-white py-2 px-4 rounded-lg hover:from-green-600 hover:to-teal-700 transition duration-200">{{ __('admin.save_changes') }}</button>
                                 </div>
                             </form>
                             @else
-                            <p class="text-gray-400 text-center py-8">لم يتم إنشاء بيانات الاستوديو بعد</p>
+                            <p class="text-gray-400 text-center py-8">{{ __('admin.studio_data_not_created') }}</p>
                             @endif
                         </div>
                     </div>
@@ -420,7 +428,7 @@
                                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                                 </svg>
-                                قسم الخدمات
+                                {{ __('admin.services_section') }}
                             </h3>
                         </div>
                         <div class="p-6">
@@ -428,33 +436,29 @@
                                 @foreach($services as $service)
                                 <div class="bg-gray-700 rounded-lg p-4 border border-gray-600">
                                     <h4 class="font-semibold text-white mb-3">{{ $service->title }}</h4>
-                                    <form action="{{ route('admin.services.update', $service->id) }}" method="POST">
+                                    <form action="{{ route('admin.services.update', $service->id) }}" method="POST" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
                                         <div class="space-y-3">
                                             <input type="hidden" name="slug" value="{{ $service->slug }}">
-                                            <input type="text" name="title" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="{{ $service->title }}" placeholder="العنوان">
-                                            <textarea name="description" rows="2" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="الوصف">{{ $service->description }}</textarea>
-
-                                            <div>
-                                                <label class="block text-sm font-medium text-gray-300 mb-2">اختر الصورة من مجلد slider:</label>
-                                                <div class="grid grid-cols-3 gap-2">
-                                                    <label class="relative cursor-pointer">
-                                                        <input type="radio" name="selected_image" value="SLIDER-1.svg" class="sr-only" {{ basename($service->image) == 'SLIDER-1.svg' ? 'checked' : '' }}>
-                                                        <img src="/slider/SLIDER-1.svg" alt="SLIDER-1" class="w-full h-16 object-contain border-2 {{ basename($service->image) == 'SLIDER-1.svg' ? 'border-blue-500' : 'border-gray-300' }} rounded">
-                                                    </label>
-                                                    <label class="relative cursor-pointer">
-                                                        <input type="radio" name="selected_image" value="SLIDER-2.svg" class="sr-only" {{ basename($service->image) == 'SLIDER-2.svg' ? 'checked' : '' }}>
-                                                        <img src="/slider/SLIDER-2.svg" alt="SLIDER-2" class="w-full h-16 object-contain border-2 {{ basename($service->image) == 'SLIDER-2.svg' ? 'border-blue-500' : 'border-gray-300' }} rounded">
-                                                    </label>
-                                                    <label class="relative cursor-pointer">
-                                                        <input type="radio" name="selected_image" value="SLIDER-3.svg" class="sr-only" {{ basename($service->image) == 'SLIDER-3.svg' ? 'checked' : '' }}>
-                                                        <img src="/slider/SLIDER-3.svg" alt="SLIDER-3" class="w-full h-16 object-contain border-2 {{ basename($service->image) == 'SLIDER-3.svg' ? 'border-blue-500' : 'border-gray-300' }} rounded">
-                                                    </label>
-                                                </div>
+                                            <div class="mb-2">
+                                                <label class="block text-xs font-medium text-gray-300 mb-1">{{ __('admin.title') }}</label>
+                                                <input type="text" name="title" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="{{ $service->title }}" placeholder="Service Title">
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="block text-xs font-medium text-gray-300 mb-1">{{ __('admin.description') }}</label>
+                                                <textarea name="description" rows="2" class="w-full px-3 py-2 text-sm border border-gray-600 rounded bg-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Service Description">{{ $service->description }}</textarea>
                                             </div>
 
-                                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-cyan-600 text-white py-2 px-3 rounded text-sm hover:from-blue-600 hover:to-cyan-700 transition duration-200">حفظ</button>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.choose_service_image') }}:</label>
+                                                <input type="file" name="image" class="w-full px-3 py-2 border border-gray-600 rounded bg-gray-700 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                                @if($service->getFirstMediaUrl('image'))
+                                                    <img src="{{ $service->getFirstMediaUrl('image') }}" alt="Service Image" class="w-16 h-16 object-contain mx-auto border border-gray-200 rounded mt-2">
+                                                @endif
+                                            </div>
+
+                                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-cyan-600 text-white py-2 px-3 rounded text-sm hover:from-blue-600 hover:to-cyan-700 transition duration-200">{{ __('admin.save') }}</button>
                                         </div>
                                     </form>
                                 </div>
@@ -644,7 +648,7 @@
                                 <h4 class="block text-sm font-medium text-gray-300 mb-2">روابط التنقل</h4>
                                 <div id="nav-links-container">
                                     @php
-                                        $navLinks = is_string($footer->navLinks) ? json_decode($footer->navLinks, true) : ($footer->navLinks ?? []);
+                                        $navLinks = $footer ? (is_string($footer->navLinks) ? json_decode($footer->navLinks, true) : ($footer->navLinks ?? [])) : [];
                                         $navLinks = $navLinks ?: [];
                                     @endphp
                                     @foreach($navLinks as $index => $link)
@@ -675,7 +679,7 @@
             document.addEventListener('DOMContentLoaded', function() {
                 // Contact Info Management
                 @php
-                    $contactInfoCount = is_string($footer->contactInfo) ? count(json_decode($footer->contactInfo, true) ?: []) : count($footer->contactInfo ?? []);
+                    $contactInfoCount = $footer ? (is_string($footer->contactInfo) ? count(json_decode($footer->contactInfo, true) ?: []) : count($footer->contactInfo ?? [])) : 0;
                 @endphp
                 let contactIndex = {{ $contactInfoCount }};
                 document.getElementById('add-contact').addEventListener('click', function() {
@@ -707,7 +711,7 @@
 
                 // Social Links Management
                 @php
-                    $socialLinksCount = is_string($footer->socialLinks) ? count(json_decode($footer->socialLinks, true) ?: []) : count($footer->socialLinks ?? []);
+                    $socialLinksCount = $footer ? (is_string($footer->socialLinks) ? count(json_decode($footer->socialLinks, true) ?: []) : count($footer->socialLinks ?? [])) : 0;
                 @endphp
                 let socialIndex = {{ $socialLinksCount }};
                 document.getElementById('add-social').addEventListener('click', function() {
@@ -740,7 +744,7 @@
 
                 // Navigation Links Management
                 @php
-                    $navLinksCount = is_string($footer->navLinks) ? count(json_decode($footer->navLinks, true) ?: []) : count($footer->navLinks ?? []);
+                    $navLinksCount = $footer ? (is_string($footer->navLinks) ? count(json_decode($footer->navLinks, true) ?: []) : count($footer->navLinks ?? [])) : 0;
                 @endphp
                 let navIndex = {{ $navLinksCount }};
                 document.getElementById('add-nav').addEventListener('click', function() {
@@ -770,6 +774,27 @@
 </div>
 
 <script>
+// CSRF Token Refresh Function
+function refreshCsrfToken() {
+    fetch('/csrf-token', {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.token) {
+            document.querySelector('meta[name="csrf-token"]').setAttribute('content', data.token);
+        }
+    })
+    .catch(error => console.log('CSRF token refresh failed'));
+}
+
+// Refresh CSRF token every 30 minutes
+setInterval(refreshCsrfToken, 30 * 60 * 1000);
+
 document.addEventListener('DOMContentLoaded', function() {
     // Tab Navigation
     const tabButtons = document.querySelectorAll('.tab-button');
@@ -801,7 +826,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Hero Title Word Management
     @if($hero)
-    let wordIndex = {{ count(explode(' ', strip_tags($hero->titleHtml ?? $hero->title))) }};
+    let wordIndex = {{ count(explode(' ', strip_tags($hero->titleHtml ?? ''))) }};
     @else
     let wordIndex = 0;
     @endif
@@ -859,7 +884,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Social Links Management
     @php
-        $socialLinksCount = is_string($footer->socialLinks ?? '') ? count(json_decode($footer->socialLinks, true) ?: []) : count($footer->socialLinks ?? []);
+        $socialLinksCount = $footer ? (is_string($footer->socialLinks ?? '') ? count(json_decode($footer->socialLinks, true) ?: []) : count($footer->socialLinks ?? [])) : 0;
     @endphp
     let socialIndex = {{ $socialLinksCount }};
     document.getElementById('add-social')?.addEventListener('click', function() {
@@ -892,7 +917,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Navigation Links Management
     @php
-        $navLinksCount = is_string($footer->navLinks ?? '') ? count(json_decode($footer->navLinks, true) ?: []) : count($footer->navLinks ?? []);
+        $navLinksCount = $footer ? (is_string($footer->navLinks ?? '') ? count(json_decode($footer->navLinks, true) ?: []) : count($footer->navLinks ?? [])) : 0;
     @endphp
     let navIndex = {{ $navLinksCount }};
     document.getElementById('add-nav')?.addEventListener('click', function() {

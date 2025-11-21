@@ -37,6 +37,61 @@ function updateColors(settings: any) {
   }
 }
 
+async function updateAllSections(content: any) {
+  // Update hero
+  const heroContainer = document.getElementById('hero')
+  if (heroContainer) {
+    const heroSection = renderHero(content.hero ?? {})
+    heroContainer.innerHTML = ''
+    heroContainer.appendChild(heroSection)
+  }
+
+  // Update studio
+  const studioContainer = document.getElementById('studio')
+  if (studioContainer) {
+    const studioSection = renderStudioSectionFromAPI(content.studio ?? {})
+    studioContainer.innerHTML = ''
+    studioContainer.appendChild(studioSection)
+  }
+
+  // Update trusted
+  const trustedContainer = document.getElementById('trusted')
+  if (trustedContainer) {
+    const trustedSection = renderTrustedSection(content.trusted ?? {})
+    trustedContainer.innerHTML = ''
+    trustedContainer.appendChild(trustedSection)
+  }
+
+  // Update services
+  const servicesContainer = document.getElementById('services')
+  if (servicesContainer && Array.isArray(content.services) && content.services.length > 0) {
+    const servicesSection = renderServicesSectionFromAPI(content.services)
+    servicesContainer.innerHTML = ''
+    servicesContainer.appendChild(servicesSection)
+  }
+
+  // Update contact
+  const contactContainer = document.getElementById('contact')
+  if (contactContainer) {
+    const contactSection = await renderContactSectionFromAPI(content.contact ?? {})
+    contactContainer.innerHTML = ''
+    contactContainer.appendChild(contactSection)
+
+    const contactForm = document.getElementById('contact-form') as HTMLFormElement
+    if (contactForm) {
+      handleContactFormSubmission(contactForm)
+    }
+  }
+
+  // Update footer
+  const footerContainer = document.getElementById('footer')
+  if (footerContainer) {
+    const footerSection = await renderFooterFromAPI(content.footer ?? {})
+    footerContainer.innerHTML = ''
+    footerContainer.appendChild(footerSection)
+  }
+}
+
 async function init() {
   const app = document.getElementById('app')
   if (!app) return
@@ -50,6 +105,7 @@ async function init() {
       <section id="services"></section>
       <section id="contact"></section>
       <section id="footer"></section>
+
     </div>
   `
 

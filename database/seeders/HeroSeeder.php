@@ -12,8 +12,8 @@ class HeroSeeder extends Seeder
         Hero::updateOrCreate(
             ['id' => 1],
             [
-                'title' => 'مرحبا بك في موقعنا',
-                'description' => 'نقدم أفضل الخدمات لعملائنا',
+                'title' => json_encode(['ar' => 'مرحبا بك في موقعنا']),
+                'description' => json_encode(['ar' => 'نقدم أفضل الخدمات لعملائنا']),
                 'image' => 'hero/default-hero.jpg', // ضع صورة افتراضية في storage/app/public/hero/
             ]
         );

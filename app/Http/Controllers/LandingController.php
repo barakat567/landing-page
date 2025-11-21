@@ -29,6 +29,12 @@ class LandingController extends Controller
         return view('landing.index', compact('hero', 'studio', 'services', 'trusted', 'contact', 'clients', 'footer'));
     }
 
+    public function services()
+    {
+        $services = Service::all();
+        return view('services', compact('services'));
+    }
+
     public function contact(Request $request)
     {
         \Log::info('Contact form submitted', $request->all());

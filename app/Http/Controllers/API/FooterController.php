@@ -15,7 +15,7 @@ class FooterController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'logo' => 'nullable|string',
             'description' => 'nullable|string',
             'contactInfo' => 'nullable|array',
@@ -24,20 +24,27 @@ class FooterController extends Controller
             'copyright' => 'nullable|string',
         ]);
 
-        if (isset($data['contactInfo'])) {
-            $data['contactInfo'] = array_values(array_filter($data['contactInfo'], function($item) {
+        $data = $request->only(['logo', 'description', 'copyright']);
+
+        if ($request->has('contactInfo')) {
+            $contactInfo = array_values(array_filter($request->contactInfo, function($item) {
                 return !empty($item['text']) || !empty($item['label']);
             }));
+            $data['contactInfo'] = $contactInfo;
         }
-        if (isset($data['socialLinks'])) {
-            $data['socialLinks'] = array_values(array_filter($data['socialLinks'], function($item) {
+
+        if ($request->has('socialLinks')) {
+            $socialLinks = array_values(array_filter($request->socialLinks, function($item) {
                 return !empty($item['href']) || !empty($item['label']);
             }));
+            $data['socialLinks'] = $socialLinks;
         }
-        if (isset($data['navLinks'])) {
-            $data['navLinks'] = array_values(array_filter($data['navLinks'], function($item) {
+
+        if ($request->has('navLinks')) {
+            $navLinks = array_values(array_filter($request->navLinks, function($item) {
                 return !empty($item['href']) || !empty($item['label']);
             }));
+            $data['navLinks'] = $navLinks;
         }
 
         $footer = Footer::create($data);
@@ -51,7 +58,7 @@ class FooterController extends Controller
 
     public function update(Request $request, Footer $footer)
     {
-        $data = $request->validate([
+        $request->validate([
             'logo' => 'nullable|string',
             'description' => 'nullable|string',
             'contactInfo' => 'nullable|array',
@@ -60,21 +67,27 @@ class FooterController extends Controller
             'copyright' => 'nullable|string',
         ]);
 
-        // Clean up arrays (remove empty entries and reindex)
-        if (isset($data['contactInfo'])) {
-            $data['contactInfo'] = array_values(array_filter($data['contactInfo'], function($item) {
+        $data = $request->only(['logo', 'description', 'copyright']);
+
+        if ($request->has('contactInfo')) {
+            $contactInfo = array_values(array_filter($request->contactInfo, function($item) {
                 return !empty($item['text']) || !empty($item['label']);
             }));
+            $data['contactInfo'] = $contactInfo;
         }
-        if (isset($data['socialLinks'])) {
-            $data['socialLinks'] = array_values(array_filter($data['socialLinks'], function($item) {
+
+        if ($request->has('socialLinks')) {
+            $socialLinks = array_values(array_filter($request->socialLinks, function($item) {
                 return !empty($item['href']) || !empty($item['label']);
             }));
+            $data['socialLinks'] = $socialLinks;
         }
-        if (isset($data['navLinks'])) {
-            $data['navLinks'] = array_values(array_filter($data['navLinks'], function($item) {
+
+        if ($request->has('navLinks')) {
+            $navLinks = array_values(array_filter($request->navLinks, function($item) {
                 return !empty($item['href']) || !empty($item['label']);
             }));
+            $data['navLinks'] = $navLinks;
         }
 
         $footer->update($data);

@@ -129,7 +129,7 @@ export function renderHero(hero: any) {
             : ''
         }
 
-        <h1 class="mt-6 text-[40px] font-semibold leading-tight sm:text-5xl lg:text-[65px] lg:leading-[1.05]">
+        <h1 class="mt-6 text-[40px] font-semibold leading-tight sm:text-5xl lg:text-[65px] lg:leading-[1.05]" ${hero.title_color ? `style="color: ${hero.title_color};"` : ''}>
           ${(hero.titleHtml || hero.title || '').replace(' that ', '<br>that ')}
         </h1>
 
@@ -187,11 +187,11 @@ export function renderHero(hero: any) {
       </script>
 
       ${(hero.currency1 || hero.currency2 || hero.currency3) ? `
-        <div class="absolute z-10 bottom-20 left-1/2 transform -translate-x-1/2">
-          <div class="flex justify-center items-center space-x-20 max-w-6xl">
-            ${hero.currency1 ? `<div class="flex flex-col items-center"><span class="text-lg font-bold text-white">${hero.currency1.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency1.split(' ').slice(1).join(' ')}</span></div>` : ''}
-            ${hero.currency2 ? `<div class="flex flex-col items-center"><span class="text-lg font-bold text-white">${hero.currency2.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency2.split(' ').slice(1).join(' ')}</span></div>` : ''}
-            ${hero.currency3 ? `<div class="flex flex-col items-center"><span class="text-lg font-bold text-white">${hero.currency3.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency3.split(' ').slice(1).join(' ')}</span></div>` : ''}
+        <div class="absolute z-10 bottom-20 left-0 right-0">
+          <div class="flex justify-between items-center px-16">
+            ${hero.currency1 ? `<div class="flex flex-col items-center"><span class="text-lg font-semibold text-white">${hero.currency1.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency1.split(' ').slice(1).join(' ')}</span></div>` : ''}
+            ${hero.currency2 ? `<div class="flex flex-col items-center"><span class="text-lg font-semibold text-white">${hero.currency2.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency2.split(' ').slice(1).join(' ')}</span></div>` : ''}
+            ${hero.currency3 ? `<div class="flex flex-col items-center"><span class="text-lg font-semibold text-white">${hero.currency3.split(' ')[0]}</span><span class="text-xs font-medium text-gray-400">${hero.currency3.split(' ').slice(1).join(' ')}</span></div>` : ''}
           </div>
         </div>
       ` : ''}

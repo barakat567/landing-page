@@ -11,45 +11,45 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        return response()->json(Service::all());
+        return response()->json(Service::with('media')->get());
     }
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'image' => 'nullable|image',
+            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg|max:4096',
             'slug' => 'required|string|max:255|unique:services',
         ]);
 
+        $service = Service::create($request->only(['title', 'description', 'slug']));
+
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('services', 'public');
+            $service->addMedia($request->file('image'))->toMediaCollection('image');
         }
 
-        $service = Service::create($data);
-        return response()->json($service);
+        return response()->json($service->load('media'));
     }
 
     public function update(Request $request, Service $service)
     {
-        $data = $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'selected_image' => 'nullable|string',
+            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg|max:4096',
             'slug' => 'required|string|max:255',
         ]);
 
-        if ($request->has('selected_image')) {
-            // استخدام الصورة المختارة من مجلد slider
-            $data['image'] = 'slider/' . $request->selected_image;
-        }
+        $service->update($request->only(['title', 'description', 'slug']));
 
-        $service->update($data);
+        if ($request->hasFile('image')) {
+            $service->addMedia($request->file('image'))->toMediaCollection('image');
+        }
 
         // إذا كان الطلب من web form، أعد توجيه
         if (request()->expectsJson()) {
-            return response()->json($service);
+            return response()->json($service->load('media'));
         } else {
             return redirect()->back()->with('success', 'تم تحديث الخدمة بنجاح!');
         }

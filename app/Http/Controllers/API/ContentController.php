@@ -63,25 +63,51 @@ class ContentController extends Controller
     }
 
     // API Content JSON
-    public function apiContent()
+    public function apiContent(Request $request)
     {
+        $locale = $request->get('locale', app()->getLocale());
+
+        // Ensure locale is valid
+        if (!in_array($locale, ['en', 'ar'])) {
+            $locale = 'en';
+        }
+
+        // Set the locale for this request
+        app()->setLocale($locale);
+
         $hero = Hero::first();
         $studio = Studio::first();
         $services = Service::first();
         $trusted = Trusted::first();
         $contact = Contact::first();
+        $footer = \App\Models\Footer::first();
 
         // Convert image paths to full URLs for frontend
         if ($hero && $hero->background_image) {
             $hero->background_image = url(\Illuminate\Support\Facades\Storage::url($hero->background_image));
         }
 
+        // For services, we need to translate each service item
+        $translatedServices = [];
+        if ($services && $services->items) {
+            foreach ($services->items as $service) {
+                $translatedServices[] = [
+                    'title' => $service['title'][$locale] ?? $service['title']['en'] ?? '',
+                    'description' => $service['description'][$locale] ?? $service['description']['en'] ?? '',
+                    'image' => $service['image'] ?? '',
+                    'slug' => $service['slug'] ?? '',
+                ];
+            }
+        }
+
         return response()->json([
             'hero' => $hero,
             'studio' => $studio,
-            'services' => $services ? $services->items : [], // array جاهز
+            'services' => $translatedServices,
             'trusted' => $trusted,
             'contact' => $contact,
+            'footer' => $footer,
+            'current_locale' => $locale,
         ]);
     }
 }

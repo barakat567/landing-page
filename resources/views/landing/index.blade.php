@@ -2,7 +2,6 @@
 
 @section('content')
 <style>
-    /* 🌈 تحسين الشكل العام */
     body {
         background-color: #f8f9fa;
         color: #333;
@@ -13,8 +12,8 @@
     }
 
     #hero {
-        @if($hero->background_image)
-            background-image: url('{{ asset('storage/' . $hero->background_image) }}?v={{ $hero->updated_at->timestamp }}');
+        @if($hero && $hero->background_image)
+            background-image: url('{{ $hero->background_image }}?v={{ $hero->updated_at->timestamp }}');
             background-size: cover;
             background-position: center;
         @else
@@ -29,7 +28,29 @@
         font-size: 3rem;
         font-weight: 700;
         margin-bottom: 20px;
-        color: {{ $hero->title_color ?? 'white' }};
+        color: {{ $hero ? ($hero->title_color ?? 'white') : 'white' }};
+    }
+
+    #hero h1 span {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @for ($i = 0; $i < 20; $i++)
+        #hero h1 span:nth-child({{ $i + 1 }}) {
+            animation-delay: {{ $i * 0.1 }}s;
+        }
+    @endfor
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     #hero p {
@@ -61,6 +82,13 @@
     {{-- 🎯 HERO SECTION --}}
     @if($hero)
     <section id="hero" class="text-center d-flex align-items-center justify-content-center">
+        <!-- Language Switcher -->
+        <div class="position-absolute top-0 end-0 p-3">
+            <div class="d-flex">
+                <a href="{{ route('lang.switch', 'en') }}" class="btn btn-sm btn-outline-light me-2 {{ app()->getLocale() == 'en' ? 'active' : '' }}">EN</a>
+                <a href="{{ route('lang.switch', 'ar') }}" class="btn btn-sm btn-outline-light {{ app()->getLocale() == 'ar' ? 'active' : '' }}">AR</a>
+            </div>
+        </div>
         <div class="container">
             @if($hero->badge)
                 <span class="badge bg-light text-dark mb-3 px-3 py-2">{{ $hero->badge }}</span>
@@ -120,6 +148,37 @@
             @if($studio->image)
                 <img src="{{ asset('storage/' . $studio->image) }}" alt="Studio Image" class="img-fluid rounded shadow mb-4" style="max-height: 400px;">
             @endif
+        </div>
+    </section>
+    @endif
+
+    {{-- 🚀 SERVICES SECTION --}}
+    @if($services->count() > 0)
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">خدماتنا</h2>
+                <p class="text-muted">نقدم مجموعة شاملة من الخدمات الرقمية لتلبية احتياجات عملك</p>
+            </div>
+            <div class="row g-4">
+                @foreach($services as $service)
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm hover-shadow">
+                        @if($service->getFirstMediaUrl('image'))
+                            <img src="{{ $service->getFirstMediaUrl('image') }}" class="card-img-top" alt="{{ $service->title }}" style="height: 200px; object-fit: cover;">
+                        @else
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                            </div>
+                        @endif
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">{{ $service->title }}</h5>
+                            <p class="card-text text-muted">{{ Str::limit($service->description, 100) }}</p>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
         </div>
     </section>
     @endif
@@ -186,8 +245,8 @@
                 </div>
             @endif
 
-            <h2 class="fw-bold mb-4">Get In Touch</h2>
-            <p class="text-muted mb-5">We’d love to hear from you. Reach out anytime!</p>
+            <h2 class="fw-bold mb-4">{{ __('landing.get_in_touch') }}</h2>
+            <p class="text-muted mb-5">{{ __('landing.contact_description') }}</p>
 
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -207,27 +266,27 @@
 
                     {{-- Contact Form --}}
                     <div class="card shadow-sm p-4">
-                        <h4 class="mb-4">Send us a message</h4>
+                        <h4 class="mb-4">{{ __('landing.send_message') }}</h4>
                         <div id="form-messages"></div>
                         <form id="contact-form" method="POST" action="{{ route('contact.submit') }}">
                             @csrf
                             <div class="mb-3">
-                                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                                <input type="text" name="name" class="form-control" placeholder="{{ __('landing.your_name') }}" required>
                             </div>
                             <div class="mb-3">
-                                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                                <input type="email" name="email" class="form-control" placeholder="{{ __('landing.your_email') }}" required>
                             </div>
                             <div class="mb-3">
-                                <input type="tel" name="phone" class="form-control" placeholder="Your Phone (optional)">
+                                <input type="tel" name="phone" class="form-control" placeholder="{{ __('landing.your_phone') }}">
                             </div>
                             <div class="mb-3">
-                                <textarea name="message" class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                                <textarea name="message" class="form-control" rows="4" placeholder="{{ __('landing.your_message') }}" required></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary w-100" id="submit-btn">
-                                <span id="btn-text">Send Message</span>
+                                <span id="btn-text">{{ __('landing.send_message_btn') }}</span>
                                 <span id="btn-loading" style="display: none;">
                                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                    Sending...
+                                    {{ __('landing.sending') }}
                                 </span>
                             </button>
                         </form>
@@ -381,7 +440,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
 
         if (data.success) {
             // Success message
-            messagesDiv.innerHTML = '<div class="alert alert-success">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</div>';
+            messagesDiv.innerHTML = '<div class="alert alert-success">{{ __('landing.message_sent') }}</div>';
             form.reset();
         } else {
             // Error message
@@ -398,7 +457,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
         btnText.style.display = 'inline';
         btnLoading.style.display = 'none';
 
-        messagesDiv.innerHTML = '<div class="alert alert-danger">فشل في الإرسال. حاول مرة أخرى.</div>';
+        messagesDiv.innerHTML = '<div class="alert alert-danger">{{ __('landing.send_failed') }}</div>';
     });
 });
 </script>
