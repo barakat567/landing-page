@@ -38,12 +38,29 @@ class TrustedController extends Controller
     public function update(Request $request, Trusted $trusted)
     {
         $request->validate([
-            'title' => 'nullable|string|max:255',
-            'description' => 'nullable|string',
+            'title' => 'nullable|array',
+            'title.ar' => 'nullable|string|max:255',
+            'title.en' => 'nullable|string|max:255',
+            'description' => 'nullable|array',
+            'description.ar' => 'nullable|string',
+            'description.en' => 'nullable|string',
             'logos_order' => 'nullable|array',
         ]);
 
-        $trusted->update($request->only(['title', 'description', 'logos_order']));
+        // Handle translations
+        if ($request->has('title')) {
+            foreach ($request->title as $locale => $value) {
+                $trusted->setTranslation('title', $locale, $value);
+            }
+        }
+
+        if ($request->has('description')) {
+            foreach ($request->description as $locale => $value) {
+                $trusted->setTranslation('description', $locale, $value);
+            }
+        }
+
+        $trusted->update($request->only(['logos_order']));
 
         if (request()->expectsJson()) {
             return response()->json($trusted->load('media'));

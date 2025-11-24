@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Translatable\HasTranslations;
 
 class Hero extends Model implements HasMedia
 {
-    use InteractsWithMedia;
+    use InteractsWithMedia, HasTranslations;
 
     protected $fillable = [
         'title',
@@ -23,27 +24,25 @@ class Hero extends Model implements HasMedia
         'currency1',
         'currency2',
         'currency3',
-        'video'   // لو كان رابط URL فقط
+        'video'
     ];
+
+    public $translatable = ['title', 'titleHtml', 'description', 'badge', 'scrollLabel', 'cta_text'];
 
     protected $casts = [
         'metrics' => 'array'
     ];
 
-    protected $appends = ['background_image', 'image_url', 'video_url'];
+    protected $appends = [
+        'background_image',
+        'image_url',
+        'video_url'
+    ];
 
-    /**
-     * Register media collections
-     */
     public function registerMediaCollections(): void
     {
-        // الصورة الرئيسية
         $this->addMediaCollection('image')->singleFile();
-
-        // الخلفية
         $this->addMediaCollection('background')->singleFile();
-
-        // الفيديو (ملف)
         $this->addMediaCollection('video')->singleFile();
     }
 

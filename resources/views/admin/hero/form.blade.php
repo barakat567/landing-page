@@ -1,4 +1,4 @@
-<form action="{{ isset($hero) ? route('heroes.update', $hero->id) : route('heroes.store') }}" 
+<form action="{{ route('admin.hero.update', $hero->id) }}"
       method="POST" enctype="multipart/form-data">
 
     @csrf

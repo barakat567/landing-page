@@ -11,10 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('trusteds', function (Blueprint $table) {
-            $table->json('title')->nullable()->change();
-            $table->json('description')->nullable()->change();
-        });
+        // No changes
     }
 
     /**
@@ -22,9 +19,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('trusteds', function (Blueprint $table) {
-            $table->string('title')->nullable()->change();
-            $table->text('description')->nullable()->change();
-        });
+        // No changes
     }
 };

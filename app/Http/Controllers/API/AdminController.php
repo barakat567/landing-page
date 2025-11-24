@@ -11,6 +11,8 @@ use App\Models\Contact;
 use App\Models\Client;
 use App\Models\Footer;
 use App\Models\Setting;
+use App\Models\Translation;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -38,5 +40,22 @@ class AdminController extends Controller
         }
 
         return redirect()->back()->with('success', 'تم حفظ إعدادات الألوان بنجاح!');
+    }
+
+    public function updateTranslations(Request $request)
+    {
+        $request->validate([
+            'translations' => 'required|array',
+        ]);
+
+        foreach ($request->translations as $group => $keys) {
+            foreach ($keys as $key => $locales) {
+                foreach ($locales as $locale => $value) {
+                    Translation::setTranslation($key, $value, $locale, $group);
+                }
+            }
+        }
+
+        return redirect()->back()->with('success', 'تم تحديث الترجمات بنجاح!');
     }
 }

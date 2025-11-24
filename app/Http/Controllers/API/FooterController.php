@@ -60,14 +60,51 @@ class FooterController extends Controller
     {
         $request->validate([
             'logo' => 'nullable|string',
-            'description' => 'nullable|string',
+            'description' => 'nullable|array',
+            'description.ar' => 'nullable|string',
+            'description.en' => 'nullable|string',
             'contactInfo' => 'nullable|array',
             'socialLinks' => 'nullable|array',
             'navLinks' => 'nullable|array',
-            'copyright' => 'nullable|string',
+            'copyright' => 'nullable|array',
+            'copyright.ar' => 'nullable|string',
+            'copyright.en' => 'nullable|string',
         ]);
 
-        $data = $request->only(['logo', 'description', 'copyright']);
+        $data = $request->only(['logo']);
+
+        // Handle translations
+        if ($request->has('description')) {
+            foreach ($request->description as $locale => $value) {
+                $footer->setTranslation('description', $locale, $value);
+            }
+        }
+
+        if ($request->has('copyright')) {
+            foreach ($request->copyright as $locale => $value) {
+                $footer->setTranslation('copyright', $locale, $value);
+            }
+        }
+
+        // Handle translation updates from dashboard
+        $translationFields = [
+            'footer_contact_us_ar' => ['contact_us', 'ar'],
+            'footer_contact_us_en' => ['contact_us', 'en'],
+            'footer_quick_links_ar' => ['quick_links', 'ar'],
+            'footer_quick_links_en' => ['quick_links', 'en'],
+            'footer_follow_us_ar' => ['follow_us', 'ar'],
+            'footer_follow_us_en' => ['follow_us', 'en'],
+            'footer_more_ar' => ['more', 'ar'],
+            'footer_more_en' => ['more', 'en'],
+            'footer_newsletter_ar' => ['newsletter_text', 'ar'],
+            'footer_newsletter_en' => ['newsletter_text', 'en'],
+        ];
+
+        foreach ($translationFields as $field => $translation) {
+            if ($request->has($field)) {
+                \App\Models\Translation::setTranslation($translation[0], $request->$field, $translation[1], 'landing');
+            }
+        }
 
         if ($request->has('contactInfo')) {
             $contactInfo = array_values(array_filter($request->contactInfo, function($item) {

@@ -15,6 +15,15 @@ use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ContactSubmissionController;
 
+// Language Switcher
+Route::get('/lang/{locale}', function ($locale) {
+    if (in_array($locale, ['en', 'ar'])) {
+        Session::put('locale', $locale);
+        app()->setLocale($locale);
+    }
+    return redirect()->back();
+})->name('lang.switch');
+
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/services', [LandingController::class, 'services'])->name('services');
@@ -69,4 +78,11 @@ Route::prefix('admin')->group(function () {
 
     // Settings
     Route::put('/settings', [AdminController::class, 'updateSettings'])->name('admin.settings.update');
+
+    // Translations
+    Route::put('/translations', [AdminController::class, 'updateTranslations'])->name('admin.translations.update');
+
+    // Translations
+    Route::get('/translations', [App\Http\Controllers\Admin\TranslationController::class, 'index'])->name('admin.translations.index');
+    Route::put('/translations', [App\Http\Controllers\Admin\TranslationController::class, 'update'])->name('admin.translations.update');
 });

@@ -105,17 +105,25 @@ class HeroController extends Controller
             'title_colors'=>'nullable|array',
             'title_colors.*'=>'nullable|string|max:7',
 
-            'description'=>'nullable|string',
-            'badge'=>'nullable|string|max:255',
+            'description'=>'nullable|array',
+            'description.ar'=>'nullable|string',
+            'description.en'=>'nullable|string',
+            'badge'=>'nullable|array',
+            'badge.ar'=>'nullable|string|max:255',
+            'badge.en'=>'nullable|string|max:255',
             'metrics'=>'nullable|json',
-            'scrollLabel'=>'nullable|string|max:255',
+            'scrollLabel'=>'nullable|array',
+            'scrollLabel.ar'=>'nullable|string|max:255',
+            'scrollLabel.en'=>'nullable|string|max:255',
 
             'image'=>'nullable|file|mimes:jpeg,png,jpg,gif,svg|max:4096',
             'background_image'=>'nullable|file|mimes:jpeg,png,jpg,gif,svg|max:4096',
             'video_file'=>'nullable|mimes:mp4,avi,mov,wmv|max:51200',
             'video_url'=>'nullable|url',
 
-            'cta_text'=>'nullable|string|max:100',
+            'cta_text'=>'nullable|array',
+            'cta_text.ar'=>'nullable|string|max:100',
+            'cta_text.en'=>'nullable|string|max:100',
             'cta_link'=>'nullable|string',
             'title_color'=>'nullable|string|max:7',
             'currency1'=>'nullable|string|max:255',
@@ -123,7 +131,29 @@ class HeroController extends Controller
             'currency3'=>'nullable|string|max:255'
         ]);
 
-        $data = $request->except(['image','background_image','video_file','video_url']);
+        $data = $request->except(['image','background_image','video_file','video_url', 'description', 'badge', 'scrollLabel', 'cta_text']);
+
+        /** Handle Translatable Fields */
+        if ($request->has('description')) {
+            foreach ($request->input('description', []) as $locale => $value) {
+                $hero->setTranslation('description', $locale, $value);
+            }
+        }
+        if ($request->has('badge')) {
+            foreach ($request->input('badge', []) as $locale => $value) {
+                $hero->setTranslation('badge', $locale, $value);
+            }
+        }
+        if ($request->has('scrollLabel')) {
+            foreach ($request->input('scrollLabel', []) as $locale => $value) {
+                $hero->setTranslation('scrollLabel', $locale, $value);
+            }
+        }
+        if ($request->has('cta_text')) {
+            foreach ($request->input('cta_text', []) as $locale => $value) {
+                $hero->setTranslation('cta_text', $locale, $value);
+            }
+        }
 
         /** Title HTML Colors */
         if ($request->has('title_words') && $request->has('title_colors')) {
@@ -141,26 +171,30 @@ class HeroController extends Controller
         }
 
         $hero->update($data);
+        $hero->save();
 
         /** IMAGE */
         if ($request->hasFile('image')) {
             $hero->addMedia($request->file('image'))->toMediaCollection('image');
+            $hero->touch(); // Update updated_at to bypass cache
         }
 
         /** BACKGROUND */
         if ($request->hasFile('background_image')) {
             $hero->addMedia($request->file('background_image'))->toMediaCollection('background');
+            $hero->touch(); // Update updated_at to bypass cache
         }
 
         /** VIDEO */
         if ($request->hasFile('video_file')) {
             $hero->addMedia($request->file('video_file'))->toMediaCollection('video');
+            $hero->touch(); // Update updated_at to bypass cache
         } elseif ($request->filled('video_url')) {
             $hero->video = $request->video_url;
             $hero->save();
         }
 
-        return response()->json($hero->load('media'));
+        return redirect()->route('admin.dashboard')->with('success', 'تم تحديث قسم الهيرو بنجاح');
     }
 
     public function destroy(Hero $hero)

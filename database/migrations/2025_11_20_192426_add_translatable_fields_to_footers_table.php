@@ -12,10 +12,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Convert existing text to json for translatable fields
-        DB::statement("UPDATE footers SET description = JSON_OBJECT('en', description) WHERE description IS NOT NULL AND description != ''");
-        DB::statement("UPDATE footers SET copyright = JSON_OBJECT('en', copyright) WHERE copyright IS NOT NULL AND copyright != ''");
-
         Schema::table('footers', function (Blueprint $table) {
             $table->json('description')->nullable()->change();
             $table->json('copyright')->nullable()->change();

@@ -3,6 +3,9 @@
 @section('content')
 <div class="container mt-4">
     <h1>Edit Hero Section</h1>
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
     <form action="{{ route('admin.hero.update', $hero->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
@@ -69,9 +72,9 @@
 
         <div class="mb-3">
             <label>Image</label>
-            @if($hero->image)
+            @if($hero->image_url)
                 <div>
-                    <img src="{{ asset('storage/' . $hero->image) }}" alt="Hero Image" class="img-thumbnail mb-2" width="200">
+                    <img src="{{ asset($hero->image_url) }}?v={{ $hero->updated_at->timestamp }}" alt="Hero Image" class="img-thumbnail mb-2" width="200">
                 </div>
             @endif
             <input type="file" name="image" class="form-control">
@@ -81,7 +84,7 @@
             <label>Background Image</label>
             @if($hero->background_image)
                 <div>
-                    <img src="{{ asset('storage/' . $hero->background_image) }}?v={{ $hero->updated_at->timestamp }}" alt="Hero Background" class="img-thumbnail mb-2" width="200">
+                    <img src="{{ asset($hero->background_image) }}?v={{ $hero->updated_at->timestamp }}" alt="Hero Background" class="img-thumbnail mb-2" width="200">
                 </div>
             @endif
             <input type="file" name="background_image" class="form-control">

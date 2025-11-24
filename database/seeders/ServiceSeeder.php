@@ -12,27 +12,45 @@ class ServiceSeeder extends Seeder
         Service::updateOrCreate(
             ['slug' => 'web-design'],
             [
-                'title' => 'Web Design',
-                'description' => 'Professional and attractive website designs',
-                'image' => 'services/web-design.jpg',
+                'title' => [
+                    'en' => 'Web Design',
+                    'ar' => 'تصميم المواقع'
+                ],
+                'description' => [
+                    'en' => 'Professional and attractive website designs',
+                    'ar' => 'تصاميم مواقع إلكترونية احترافية وجذابة'
+                ],
+                'image' => 'images/services/web-design.jpg',
             ]
         );
 
         Service::updateOrCreate(
             ['slug' => 'app-development'],
             [
-                'title' => 'App Development',
-                'description' => 'High-quality mobile and desktop applications',
-                'image' => 'services/app-development.jpg',
+                'title' => [
+                    'en' => 'App Development',
+                    'ar' => 'تطوير التطبيقات'
+                ],
+                'description' => [
+                    'en' => 'High-quality mobile and desktop applications',
+                    'ar' => 'تطبيقات محمولة ومكتبية عالية الجودة'
+                ],
+                'image' => 'images/services/app-development.jpg',
             ]
         );
 
         Service::updateOrCreate(
             ['slug' => 'digital-marketing'],
             [
-                'title' => 'Digital Marketing',
-                'description' => 'Innovative marketing strategies to attract clients',
-                'image' => 'services/digital-marketing.jpg',
+                'title' => [
+                    'en' => 'Digital Marketing',
+                    'ar' => 'التسويق الرقمي'
+                ],
+                'description' => [
+                    'en' => 'Innovative marketing strategies to attract clients',
+                    'ar' => 'استراتيجيات تسويقية مبتكرة لجذب العملاء'
+                ],
+                'image' => 'images/services/digital-marketing.jpg',
             ]
         );
     }

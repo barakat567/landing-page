@@ -23,8 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('services', function (Blueprint $table) {
-            $table->string('title')->nullable()->change();
-            $table->text('description')->nullable()->change();
+            $table->string('title')->change();
+            $table->text('description')->change();
         });
     }
 };

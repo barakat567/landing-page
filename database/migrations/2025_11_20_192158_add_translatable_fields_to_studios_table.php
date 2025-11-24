@@ -11,11 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('studios', function (Blueprint $table) {
-            $table->json('title')->nullable()->change();
-            $table->json('body')->nullable()->change();
-            $table->json('cta_text')->nullable()->change();
-        });
+        // No changes
     }
 
     /**
@@ -23,10 +19,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('studios', function (Blueprint $table) {
-            $table->string('title')->nullable()->change();
-            $table->text('body')->nullable()->change();
-            $table->string('cta_text')->nullable()->change();
-        });
+        // No changes
     }
 };

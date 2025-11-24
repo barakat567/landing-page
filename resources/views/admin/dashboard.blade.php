@@ -314,21 +314,39 @@
                                         <button type="button" id="add-word" class="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">{{ __('admin.add_word') }}</button>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.description') }}</label>
-                                        <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">{{ $hero->description }}</textarea>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.description') }} ({{ __('admin.arabic') }})</label>
+                                        <textarea name="description[ar]" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">{{ $hero->getTranslation('description', 'ar') }}</textarea>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.badge') }}</label>
-                                        <input type="text" name="badge" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->badge }}">
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.description') }} ({{ __('admin.english') }})</label>
+                                        <textarea name="description[en]" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">{{ $hero->getTranslation('description', 'en') }}</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.badge') }} ({{ __('admin.arabic') }})</label>
+                                        <input type="text" name="badge[ar]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('badge', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.badge') }} ({{ __('admin.english') }})</label>
+                                        <input type="text" name="badge[en]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('badge', 'en') }}">
                                     </div>
 
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.scroll_label') }}</label>
-                                        <input type="text" name="scrollLabel" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->scrollLabel }}">
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.scroll_label') }} ({{ __('admin.arabic') }})</label>
+                                        <input type="text" name="scrollLabel[ar]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('scrollLabel', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.scroll_label') }} ({{ __('admin.english') }})</label>
+                                        <input type="text" name="scrollLabel[en]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('scrollLabel', 'en') }}">
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.background_image') }}</label>
                                         <input type="file" name="background_image" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                        @if($hero->background_image)
+                                            <div class="mt-3">
+                                                <p class="text-sm text-gray-400 mb-2">{{ __('admin.current_image') }}:</p>
+                                                <img src="{{ $hero->background_image }}?v={{ $hero->updated_at->timestamp }}" alt="Background Image" class="w-full max-w-md h-48 object-cover rounded-lg border border-gray-600">
+                                            </div>
+                                        @endif
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.video_background') }}</label>
@@ -344,8 +362,12 @@
                                     </div>
 
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_text') }}</label>
-                                        <input type="text" name="cta_text" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->cta_text }}">
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_text') }} ({{ __('admin.arabic') }})</label>
+                                        <input type="text" name="cta_text[ar]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('cta_text', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_text') }} ({{ __('admin.english') }})</label>
+                                        <input type="text" name="cta_text[en]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" value="{{ $hero->getTranslation('cta_text', 'en') }}">
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-1">{{ __('admin.button_link') }}</label>
@@ -369,6 +391,7 @@
                             @else
                             <p class="text-gray-400 text-center py-8">{{ __('admin.hero_data_not_created') }}</p>
                             @endif
+
                         </div>
                     </div>
 
@@ -389,12 +412,20 @@
                                 @method('PUT')
                                 <div class="space-y-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.title') }}</label>
-                                        <input type="text" name="title" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->title }}">
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.title') }} ({{ __('admin.arabic') }})</label>
+                                        <input type="text" name="title[ar]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->getTranslation('title', 'ar') }}">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.content') }}</label>
-                                        <textarea name="body" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">{{ $studio->body }}</textarea>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.title') }} ({{ __('admin.english') }})</label>
+                                        <input type="text" name="title[en]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->getTranslation('title', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.content') }} ({{ __('admin.arabic') }})</label>
+                                        <textarea name="body[ar]" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">{{ $studio->getTranslation('body', 'ar') }}</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.content') }} ({{ __('admin.english') }})</label>
+                                        <textarea name="body[en]" rows="3" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent">{{ $studio->getTranslation('body', 'en') }}</textarea>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.wide_image') }}</label>
@@ -410,7 +441,11 @@
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.button_text') }}</label>
-                                        <input type="text" name="cta_text" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->cta_text }}">
+                                        <input type="text" name="cta_text[ar]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent mb-2" value="{{ $studio->getTranslation('cta_text', 'ar') }}" placeholder="{{ __('admin.button_text') }} ({{ __('admin.arabic') }})">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">{{ __('admin.button_text') }} ({{ __('admin.english') }})</label>
+                                        <input type="text" name="cta_text[en]" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-green-500 focus:border-transparent" value="{{ $studio->getTranslation('cta_text', 'en') }}" placeholder="{{ __('admin.button_text') }} ({{ __('admin.english') }})">
                                     </div>
                                     <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-teal-600 text-white py-2 px-4 rounded-lg hover:from-green-600 hover:to-teal-700 transition duration-200">{{ __('admin.save_changes') }}</button>
                                 </div>
@@ -464,12 +499,13 @@
                                 </div>
                                 @endforeach
                             </div>
+
                         </div>
                     </div>
 
-              
 
-           
+
+
             {{-- Trusted Section --}}
             <div class="bg-gray-800  rounded-xl shadow-lg overflow-hidden">
                 <div class="bg-gradient-to-r from-purple-500 to-pink-600 p-4">
@@ -487,12 +523,20 @@
                         @method('PUT')
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">عنوان القسم</label>
-                                <input type="text" name="title" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white" value="{{ $trusted->title }}">
+                                <label class="block text-sm font-medium text-gray-300 mb-2">عنوان القسم (عربي)</label>
+                                <input type="text" name="title[ar]" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white" value="{{ $trusted->getTranslation('title', 'ar') }}">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">وصف القسم</label>
-                                <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white">{{ $trusted->description }}</textarea>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">عنوان القسم (إنجليزي)</label>
+                                <input type="text" name="title[en]" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white" value="{{ $trusted->getTranslation('title', 'en') }}">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">وصف القسم (عربي)</label>
+                                <textarea name="description[ar]" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white">{{ $trusted->getTranslation('description', 'ar') }}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">وصف القسم (إنجليزي)</label>
+                                <textarea name="description[en]" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-700 text-white">{{ $trusted->getTranslation('description', 'en') }}</textarea>
                             </div>
                             <div class="bg-gray-800 p-4 rounded-lg">
                                 <div class="grid grid-cols-6 gap-2 bg-gray-700 text-white">
@@ -547,6 +591,70 @@
                                 <label class="block text-sm font-medium text-gray-300 mb-2">العنوان</label>
                                 <input type="text" name="address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent bg-gray-700 text-white" value="{{ $contact->address }}">
                             </div>
+
+                            <!-- Contact Translations -->
+                            <div class="mt-6 bg-gray-700 p-4 rounded-lg">
+                                <h4 class="text-white font-semibold mb-4">ترجمات قسم التواصل</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">تواصل معنا (عربي)</label>
+                                        <input type="text" name="contact_get_in_touch_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('get_in_touch', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">تواصل معنا (إنجليزي)</label>
+                                        <input type="text" name="contact_get_in_touch_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('get_in_touch', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">وصف التواصل (عربي)</label>
+                                        <textarea name="contact_description_ar" rows="2" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent">{{ \App\Models\Translation::getTranslation('contact_description', 'ar') }}</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">وصف التواصل (إنجليزي)</label>
+                                        <textarea name="contact_description_en" rows="2" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent">{{ \App\Models\Translation::getTranslation('contact_description', 'en') }}</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">اسمك (عربي)</label>
+                                        <input type="text" name="contact_your_name_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_name', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">اسمك (إنجليزي)</label>
+                                        <input type="text" name="contact_your_name_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_name', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">بريدك الإلكتروني (عربي)</label>
+                                        <input type="text" name="contact_your_email_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_email', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">بريدك الإلكتروني (إنجليزي)</label>
+                                        <input type="text" name="contact_your_email_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_email', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">هاتفك (عربي)</label>
+                                        <input type="text" name="contact_your_phone_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_phone', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">هاتفك (إنجليزي)</label>
+                                        <input type="text" name="contact_your_phone_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_phone', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">رسالتك (عربي)</label>
+                                        <input type="text" name="contact_your_message_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_message', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">رسالتك (إنجليزي)</label>
+                                        <input type="text" name="contact_your_message_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('your_message', 'en') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">إرسال الرسالة (عربي)</label>
+                                        <input type="text" name="contact_send_message_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('send_message_btn', 'ar') }}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">إرسال الرسالة (إنجليزي)</label>
+                                        <input type="text" name="contact_send_message_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-yellow-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('send_message_btn', 'en') }}">
+                                    </div>
+                                </div>
+                            </div>
+
                             <button type="submit" class="w-full bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-2 px-4 rounded-lg hover:from-yellow-600 hover:to-orange-700 transition duration-200">حفظ التعديلات</button>
                         </div>
                     </form>
@@ -579,12 +687,67 @@
                                     <input type="text" name="logo" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white" value="{{ $footer->logo }}">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-300 mb-2">الوصف</label>
-                                    <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white">{{ $footer->description }}</textarea>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">الوصف (عربي)</label>
+                                    <textarea name="description[ar]" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white">{{ $footer->getTranslation('description', 'ar') }}</textarea>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-300 mb-2">حقوق النشر</label>
-                                    <input type="text" name="copyright" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white" value="{{ $footer->copyright }}">
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">الوصف (إنجليزي)</label>
+                                    <textarea name="description[en]" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white">{{ $footer->getTranslation('description', 'en') }}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">حقوق النشر (عربي)</label>
+                                    <input type="text" name="copyright[ar]" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white" value="{{ $footer->getTranslation('copyright', 'ar') }}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">حقوق النشر (إنجليزي)</label>
+                                    <input type="text" name="copyright[en]" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent bg-gray-700 text-white" value="{{ $footer->getTranslation('copyright', 'en') }}">
+                                </div>
+
+                                <!-- Footer Translations -->
+                                <div class="mt-6 bg-gray-700 p-4 rounded-lg">
+                                    <h4 class="text-white font-semibold mb-4">ترجمات قسم الفوتر</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">معلومات التواصل (عربي)</label>
+                                            <input type="text" name="footer_contact_us_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('contact_us', 'ar') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">معلومات التواصل (إنجليزي)</label>
+                                            <input type="text" name="footer_contact_us_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('contact_us', 'en') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">روابط سريعة (عربي)</label>
+                                            <input type="text" name="footer_quick_links_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('quick_links', 'ar') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">روابط سريعة (إنجليزي)</label>
+                                            <input type="text" name="footer_quick_links_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('quick_links', 'en') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">تابعنا (عربي)</label>
+                                            <input type="text" name="footer_follow_us_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('follow_us', 'ar') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">تابعنا (إنجليزي)</label>
+                                            <input type="text" name="footer_follow_us_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('follow_us', 'en') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">المزيد (عربي)</label>
+                                            <input type="text" name="footer_more_ar" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('more', 'ar') }}">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">المزيد (إنجليزي)</label>
+                                            <input type="text" name="footer_more_en" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent" value="{{ \App\Models\Translation::getTranslation('more', 'en') }}">
+                                        </div>
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">نص الاشتراك في النشرة (عربي)</label>
+                                            <textarea name="footer_newsletter_ar" rows="2" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent">{{ \App\Models\Translation::getTranslation('newsletter_text', 'ar') }}</textarea>
+                                        </div>
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-300 mb-2">نص الاشتراك في النشرة (إنجليزي)</label>
+                                            <textarea name="footer_newsletter_en" rows="2" class="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-gray-500 focus:border-transparent">{{ \App\Models\Translation::getTranslation('newsletter_text', 'en') }}</textarea>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -852,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Contact Info Management
     @php
-        $contactInfoCount = is_string($footer->contactInfo ?? '') ? count(json_decode($footer->contactInfo, true) ?: []) : count($footer->contactInfo ?? []);
+        $contactInfoCount = $footer ? (is_string($footer->contactInfo ?? '') ? count(json_decode($footer->contactInfo, true) ?: []) : count($footer->contactInfo ?? [])) : 0;
     @endphp
     let contactIndex = {{ $contactInfoCount }};
     document.getElementById('add-contact')?.addEventListener('click', function() {

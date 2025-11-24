@@ -12,9 +12,10 @@ class HeroSeeder extends Seeder
         Hero::updateOrCreate(
             ['id' => 1],
             [
-                'title' => json_encode(['ar' => 'مرحبا بك في موقعنا']),
-                'description' => json_encode(['ar' => 'نقدم أفضل الخدمات لعملائنا']),
-                'image' => 'hero/default-hero.jpg', // ضع صورة افتراضية في storage/app/public/hero/
+                'title' => json_encode(['en' => 'Welcome to Our Studio', 'ar' => 'مرحبا بك في موقعنا']),
+                'description' => json_encode(['en' => 'We create awesome digital experiences for modern businesses.', 'ar' => 'نقدم أفضل الخدمات لعملائنا']),
+                'badge' => 'New',
+                'title_color' => '#FFFFFF',
             ]
         );
     }

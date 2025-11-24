@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             TrustedSeeder::class,
             ContactSeeder::class,
             FooterSeeder::class,
+            TranslationSeeder::class,
         ]);
     }
 }

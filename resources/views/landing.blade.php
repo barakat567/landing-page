@@ -49,13 +49,13 @@
     <section id="studio" class="py-5">
         <div class="container">
             <h2 class="mb-4">{{ $studio->title ?? 'Our Studio' }}</h2>
-            <p>{{ $studio->description ?? '' }}</p>
+            <p>{{ $studio->body ?? '' }}</p>
 
-            @if($studio->images)
+            @if($studio->images && count($studio->images) > 0)
                 <div class="row mt-4">
-                    @foreach(json_decode($studio->images, true) as $image)
+                    @foreach($studio->images as $image)
                         <div class="col-md-3 mb-3">
-                            <img src="{{ asset('storage/' . $image) }}" class="img-fluid rounded shadow-sm" alt="">
+                            <img src="{{ $image }}" class="img-fluid rounded shadow-sm" alt="">
                         </div>
                     @endforeach
                 </div>

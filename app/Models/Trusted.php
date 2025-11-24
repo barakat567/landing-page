@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Trusted extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
 
     protected $fillable = [
         'title',
@@ -20,4 +21,6 @@ class Trusted extends Model
         'logos' => 'array',
         'logos_order' => 'array'
     ];
+
+    public $translatable = ['title', 'description'];
 }
